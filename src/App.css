@@ -1,38 +1,122 @@
-.App {
+/* 🌿 Background */
+body {
+  background-color: #1d2b22;
+  font-family: Arial, sans-serif;
+  color: white;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* 🧩 Layout */
+.game-container {
+  padding: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.hand {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px;
+}
+
+.info {
+  margin: 10px;
+  font-size: 18px;
+}
+
+.button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: gold;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* 🃏 Card Flip System */
+.card-container {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+/* Card body */
+.card-inner {
+  width: 70px;
+  height: 100px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+/* Default → BACK side visible */
+.card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Flipped → FRONT visible */
+.card-container.flipped .card-inner {
+  transform: rotateY(0deg);
+}
+
+/* 🎯 Hover (non-flipped) */
+.card-container:hover .card-inner {
+  transform: rotateY(180deg) translateY(-10px) scale(1.05);
+}
+
+/* 🎯 Hover (flipped) */
+.card-container.flipped:hover .card-inner {
+  transform: rotateY(0deg) translateY(-10px) scale(1.05);
+}
+
+/* 👇 Click effect */
+.card-container:active .card-inner {
+  transform: scale(0.95);
+}
+
+/* 🧱 Card faces */
+.card-front,
+.card-back {
+  width: 70px;
+  height: 100px;
+  position: absolute;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  border: 2px solid black;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  font-weight: bold;
+}
+
+/* Front side */
+.card-front {
+  background: white;
+  color: black;
+}
+
+/* Back side */
+.card-back {
+  background: #1e3a8a;
   color: white;
+  transform: rotateY(180deg);
 }
 
-.App-link {
-  color: #61dafb;
+/* ❤️ Red suits */
+.red {
+  color: red;
 }
 
-@keyframes App-logo-spin {
+.card-container {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(-20px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
